@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuiz KBAT AI Income | Sora Malaya</title>
+<style>
+body{margin:0;font-family:Segoe UI,system-ui,sans-serif;background:radial-gradient(circle at top,#0b1220,#02040f);color:#fff}
+.container{max-width:1000px;margin:auto;padding:40px 20px}
+.header{text-align:center;margin-bottom:36px}
+.header h1{letter-spacing:2px;margin:0 0 8px}
+.header p{opacity:.85}
+.card{background:rgba(255,255,255,.08);backdrop-filter:blur(12px);border-radius:18px;padding:24px;margin-bottom:20px;box-shadow:0 20px 40px rgba(0,0,0,.45)}
+.question{font-weight:700;margin-bottom:14px}
+.option{display:block;padding:12px 14px;border-radius:10px;margin-bottom:10px;background:rgba(255,255,255,.06);cursor:pointer}
+.option:hover{background:rgba(0,198,255,.25)}
+button{width:100%;padding:16px;border:none;border-radius:16px;font-size:16px;font-weight:800;background:linear-gradient(135deg,#22d3ee,#2563eb);color:#fff;cursor:pointer}
+.result{text-align:center;font-size:24px;font-weight:900;margin-top:28px}
+.badge{display:inline-block;margin-top:14px;padding:14px 30px;border-radius:40px}
+.pass{background:linear-gradient(135deg,#22c55e,#16a34a);color:#002b1a}
+.fail{background:linear-gradient(135deg,#ef4444,#f97316)}
+.note{margin-top:10px;font-size:14px;opacity:.85}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>SORA MALAYA · COMMUNITY QUIZ</h1>
+    <p>KBAT AI — Menjana Income Dengan Cara Betul & Realistik</p>
+  </div>
+  <form id="quiz"></form>
+  <button onclick="submitQuiz()">Hantar Jawapan</button>
+  <div id="result" class="result"></div>
+  <div id="note" class="note"></div>
+</div>
+
+<script>
+const questions=[
+{q:"1) Model jana income AI PALING stabil untuk orang biasa?",options:["AI sebagai pengganda skill sedia ada","Automasi penuh tanpa manusia","Jual prompt generic","Bergantung pada tool trending"],answer:0},
+{q:"2) Risiko paling besar jana income guna AI tanpa literasi?",options:["Reputasi rosak kerana output salah","Proses jadi lambat","Kos meningkat","Kurang idea"],answer:0},
+{q:"3) Kenapa servis AI lebih laku berbanding produk cepat kaya?",options:["Client bayar hasil, bukan alat","AI buat semua kerja","Tak perlu kepercayaan","Harga sentiasa murah"],answer:0},
+{q:"4) Contoh penggunaan AI yang TIDAK matang untuk income?",options:["Terima output AI tanpa semak dan hantar ke klien","Guna AI untuk draf awal","Semak fakta dan edit sendiri","Tetapkan SOP"],answer:0},
+{q:"5) Kebaikan utama AI dalam jana income harian?",options:["Percepat kerja berulang & naikkan kapasiti","Ganti pemikiran manusia","Menjamin kualiti automatik","Hapus keperluan skill"],answer:0},
+{q:"6) Kenapa janji ‘pasif income AI’ berisiko?",options:["Harapan palsu tanpa asas nilai","AI mahal","Teknologi lambat","Pasaran kecil"],answer:0},
+{q:"7) Pendekatan paling beretika jana income dengan AI?",options:["Transparensi, semakan & tanggungjawab manusia","Sembunyikan penggunaan AI","Copy-paste pantas","Outsource semua keputusan"],answer:0},
+{q:"8) Model jangka panjang yang lebih tahan?",options:["Content + komuniti + pendidikan","Trend jangka pendek","Affiliate tanpa kefahaman","Automasi total"],answer:0},
+{q:"9) Kesilapan mindset paling biasa?",options:["Anggap AI itu produk, bukan alat","Tak guna AI langsung","Belajar perlahan","Buat eksperimen kecil"],answer:0},
+{q:"10) Kesimpulan dewasa tentang AI & income?",options:["Nilai manusia × AI = income mampan","AI tentukan rezeki","Tool paling mahal menang","Cepat kaya itu normal"],answer:0}
+];
+
+// shuffle
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}
+const quiz=document.getElementById("quiz");
+questions.forEach((q,i)=>{
+  const opts=q.options.map((t,idx)=>({t,idx})); shuffle(opts);
+  const card=document.createElement("div"); card.className="card";
+  card.innerHTML=`<div class="question">${q.q}</div>`+opts.map(o=>`
+    <label class="option"><input type="radio" name="q${i}" value="${o.idx}"> ${o.t}</label>`).join("");
+  quiz.appendChild(card);
+});
+function submitQuiz(){
+  let s=0; questions.forEach((q,i)=>{const c=document.querySelector(`input[name="q${i}"]:checked`); if(c&&+c.value===q.answer) s++;});
+  const p=s*10, r=document.getElementById("result"), n=document.getElementById("note");
+  if(p>=70){r.innerHTML=`Skor Anda: ${p}%<br><span class="badge pass">✅ LULUS — Realistik & Bertanggungjawab</span>`; n.innerText="Anda faham leverage AI tanpa ilusi cepat kaya.";}
+  else{r.innerHTML=`Skor Anda: ${p}%<br><span class="badge fail">❌ GAGAL — Ilusi Income Dikesan</span>`; n.innerText="Ini normal. Fokus bina nilai manusia, AI sebagai pengganda.";}
+}
+</script>
+</body>
+</html>
